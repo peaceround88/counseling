@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://script.google.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>心理諮商機構合作意願調查</title>
 <style>
@@ -9,18 +10,24 @@ html,body{margin:0;height:100%}
 body{font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#16302f}
 iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}
 p{padding:2rem;margin:0}
+#wait{position:absolute;inset:0 0 auto 0;z-index:-1}
 </style>
 </head>
 <body>
 <script>
 // 將下方引號內文字，換成 Apps Script 部署後取得的網址（https://script.google.com/…/exec）
-var APP_URL = 'https://script.google.com/macros/s/AKfycbzLqczbEX9a7q9QD8FyzTjPvqe0MjMRQ7nlc7538CMdf4lNIrR6tVaRlhsA8_gQYes/exec';
+var APP_URL = 'https://script.google.com/macros/s/AKfycbzSkpkJub3GyoUWsCG2V0hGERAYTEnw2pOiBp3rPcBrEZjaF6NTB4uEDNt3avyACNkq/exec';
 
 if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
   var f = document.createElement('iframe');
   f.src = APP_URL;
   f.title = '心理諮商機構合作意願調查';
   document.body.appendChild(f);
+  var w = document.createElement('p');
+  w.id = 'wait';
+  w.textContent = '填報系統開啟中，約需數秒，請稍候。';
+  document.body.appendChild(w);
+  f.onload = function () { w.remove(); };
 } else {
   var p = document.createElement('p');
   p.textContent = '尚未設定系統網址，請編輯 apply.html 之 APP_URL。';
